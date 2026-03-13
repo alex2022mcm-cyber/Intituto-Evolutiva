@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Evolutiva</title>
+<style>
+:root {
+  --navy:#123b52;
+  --navy2:#0d2b3c;
+  --gold:#c89b3c;
+  --bg:#f6f8fb;
+  --text:#334155;
+  --muted:#6b7280;
+  --white:#ffffff;
+  --shadow:0 10px 25px rgba(0,0,0,.06);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+img { max-width:100%; height:auto; display:block; }
+.container {
+  width:min(1100px, calc(100% - 32px));
+  margin:auto;
+}
+.btn {
+  background:var(--gold);
+  padding:12px 18px;
+  border-radius:25px;
+  text-decoration:none;
+  color:#1e293b;
+  font-weight:bold;
+  display:inline-block;
+  text-align:center;
+}
+header {
+  background:linear-gradient(135deg,var(--navy2),var(--navy));
+  color:white;
+  padding:20px 0 60px;
+}
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.nav-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.hero {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:24px;
+  align-items:center;
+  margin-top:28px;
+}
+.hero h1 {
+  font-size:clamp(2rem, 5vw, 3rem);
+  line-height:1.08;
+  margin:0 0 12px;
+}
+.hero p { margin:0 0 14px; }
+.hero-card {
+  background:white;
+  color:#1e293b;
+  border-radius:20px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.hero-card h3 { margin-top:0; }
+.section {
+  padding:56px 0;
+}
+.section h2 {
+  text-align:center;
+  font-size:clamp(1.7rem, 4vw, 2.2rem);
+  color:var(--navy);
+  margin:0 0 10px;
+}
+.sub {
+  text-align:center;
+  color:var(--muted);
+  max-width:720px;
+  margin:10px auto 28px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:18px;
+}
+.card {
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+.card h3 {
+  margin-top:0;
+  color:var(--navy);
+}
+.form {
+  background:white;
+  padding:24px;
+  border-radius:16px;
+  max-width:760px;
+  margin:auto;
+  box-shadow:var(--shadow);
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:10px;
+}
+.full { grid-column:1 / -1; }
+input,select,textarea,button {
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid #dbe1e6;
+  font:inherit;
+}
+textarea {
+  min-height:110px;
+  resize:vertical;
+}
+button {
+  background:var(--gold);
+  border:none;
+  font-weight:bold;
+  color:#1e293b;
+  cursor:pointer;
+}
+.catalog-wrap {
+  background:white;
+  border-radius:16px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.catalog {
+  columns:2 280px;
+  column-gap:28px;
+  margin:0;
+  padding-left:20px;
+}
+.catalog li {
+  break-inside:avoid;
+  margin-bottom:6px;
+}
+.floating {
+  position:fixed;
+  left:14px;
+  bottom:14px;
+  background:var(--gold);
+  color:#1e293b;
+  padding:14px 16px;
+  border-radius:14px;
+  font-weight:bold;
+  box-shadow:var(--shadow);
+  z-index:1000;
+  max-width:320px;
+}
+.floating small {
+  display:block;
+  font-weight:normal;
+  margin-top:4px;
+}
+footer {
+  text-align:center;
+  padding:28px 16px 42px;
+  color:var(--muted);
+}
+@media (max-width: 900px) {
+  .hero, .grid, .form-grid {
+    grid-template-columns:1fr;
+  }
+  .catalog {
+    columns:1;
+  }
+}
+@media (max-width: 640px) {
+  .container {
+    width:min(100%, calc(100% - 20px));
+  }
+  header {
+    padding-top:16px;
+    padding-bottom:40px;
+  }
+  nav {
+    align-items:stretch;
+  }
+  .nav-actions {
+    width:100%;
+    justify-content:stretch;
+  }
+  .nav-actions .btn, nav > .btn {
+    flex:1 1 auto;
+  }
+  .hero {
+    margin-top:20px;
+    gap:18px;
+  }
+  .hero-card, .card, .form, .catalog-wrap {
+    padding:18px;
+  }
+  .section {
+    padding:42px 0;
+  }
+  .floating {
+    left:10px;
+    right:10px;
+    bottom:10px;
+    max-width:none;
+    text-align:center;
+  }
+  body {
+    padding-bottom:88px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="floating">
+  🎓 Preencha o formulário e ganhe até 50% de bolsa
+  <small>Vagas promocionais limitadas.</small>
+</div>
+
+<header>
+  <div class="container">
+    <nav>
+      <strong>Instituto Evolutiva</strong>
+      <div class="nav-actions">
+        <a class="btn" href="#matricula">Matricular</a>
+        <a class="btn" href="#">Área do aluno</a>
+        <a class="btn" href="#parceiro">Seja parceiro</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <h1>Cursos profissionalizantes para transformar sua carreira</h1>
+        <p>
+          Cursos presenciais a partir de <b>R$ 99/mês</b><br>
+          Cursos EAD a partir de <b>R$ 57/mês</b>
+        </p>
+        <p>
+          Preencha o formulário para receber o catálogo completo e verificar disponibilidade de bolsa.
+        </p>
+        <a class="btn" href="#matricula">GARANTIR MINHA VAGA</a>
+      </div>
+
+      <div class="hero-card">
+        <h3>Receba o catálogo de cursos</h3>
+        <p>Preencha o formulário e receba informações completas sobre cursos, valores e modalidades.</p>
+        <a class="btn" href="#matricula">QUERO RECEBER</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2>Por que estudar no Instituto Evolutiva?</h2>
+    <p class="sub">
+      Formação prática, cursos atualizados e opções presenciais ou online para acelerar sua qualificação.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Certificação</h3>
+        <p>Certificado ao concluir o curso.</p>
+      </div>
+      <div class="card">
+        <h3>Flexibilidade</h3>
+        <p>Estude presencialmente ou online.</p>
+      </div>
+      <div class="card">
+        <h3>Mercado</h3>
+        <p>Cursos alinhados às demandas do mercado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Apresentação da metodologia</h2>
+    <p class="sub">
+      Metodologia prática com foco em habilidades profissionais e aplicação real no mercado de trabalho.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Catálogo de cursos</h2>
+    <div class="catalog-wrap">
+      <ul class="catalog">
+        <li>Administração</li>
+<li>Atendimento ao Cliente</li>
+<li>Auxiliar Jurídico</li>
+<li>Balconista de Farmácia</li>
+<li>Contabilidade</li>
+<li>Departamento Pessoal</li>
+<li>Empreendedorismo</li>
+<li>Gestão da Qualidade</li>
+<li>Gestão de Projetos</li>
+<li>Gestão do Tempo</li>
+<li>Logística</li>
+<li>Oratória</li>
+<li>Recursos Humanos</li>
+<li>Secretariado</li>
+<li>Telemarketing</li>
+<li>Vendas</li>
+<li>Access</li>
+<li>Excel</li>
+<li>Power BI</li>
+<li>PowerPoint</li>
+<li>Windows</li>
+<li>Word</li>
+<li>Excel Avançado</li>
+<li>Excel Dashboard</li>
+<li>Excel Tabelas Dinâmicas</li>
+<li>Lógica de Programação</li>
+<li>Matemática Financeira</li>
+<li>Construct 3</li>
+<li>JavaScript Básico</li>
+<li>PHP Básico</li>
+<li>After Effects</li>
+<li>CorelDRAW</li>
+<li>Illustrator</li>
+<li>InDesign</li>
+<li>Lightroom Classic</li>
+<li>Photoshop</li>
+<li>Photoshop para Fotografia</li>
+<li>Premiere Pro</li>
+<li>HTML e CSS</li>
+<li>Como Montar seu Currículo</li>
+<li>Cuidador de Idosos</li>
+<li>Digitação</li>
+<li>Edição para Youtube</li>
+<li>Educação Financeira para Jovens</li>
+<li>Emprego 2.0</li>
+<li>Enriquecendo com Investimentos</li>
+<li>Google Workspace</li>
+<li>Inteligência Artificial com ChatGPT e Bard</li>
+<li>Inteligência Emocional</li>
+<li>Internet</li>
+<li>Liderança 4.0</li>
+<li>Liderança e Gestão de Pessoas</li>
+<li>Marketing Digital para Iniciantes</li>
+<li>Marketing Pessoal</li>
+<li>Operador de Caixa</li>
+<li>Outlook</li>
+<li>Relações Humanas Comunicação e Feedback</li>
+<li>Técnicas de Redação</li>
+<li>Informática</li>
+<li>Informática para Adultos</li>
+<li>AutoCAD Base</li>
+<li>AutoCAD 3D Civil</li>
+<li>AutoCAD Mecânica Base</li>
+<li>AutoCAD Projeto Civil</li>
+<li>SketchUp</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-top:24px;">
+      <a class="btn" href="#matricula">QUERO FAZER UM CURSO</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Condições especiais para estudar e crescer</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Bolsa Estudantil Evolutiva</h3>
+        <p>Bolsas de até 50% para novos alunos.</p>
+      </div>
+      <div class="card">
+        <h3>Programa de Indicação Premiada</h3>
+        <p>Indique amigos e receba benefícios.</p>
+      </div>
+      <div class="card">
+        <h3>Campanhas especiais</h3>
+        <p>Promoções periódicas para matrícula.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="matricula">
+  <div class="container">
+    <h2>Formulário de pré-matrícula</h2>
+    <div class="form">
+      <form onsubmit="lead(event)">
+        <div class="form-grid">
+          <div class="full"><input id="nome" placeholder="Nome completo" required></div>
+          <div><input id="tel" placeholder="WhatsApp" required></div>
+          <div>
+            <select id="modalidade">
+              <option>Modalidade</option>
+              <option>Presencial</option>
+              <option>EAD</option>
+            </select>
+          </div>
+          <div class="full">
+            <select id="curso">
+              <option>Curso de interesse</option>
+              <option>Administração</option>
+<option>Atendimento ao Cliente</option>
+<option>Auxiliar Jurídico</option>
+<option>Balconista de Farmácia</option>
+<option>Contabilidade</option>
+<option>Departamento Pessoal</option>
+<option>Empreendedorismo</option>
+<option>Gestão da Qualidade</option>
+<option>Gestão de Projetos</option>
+<option>Gestão do Tempo</option>
+<option>Logística</option>
+<option>Oratória</option>
+<option>Recursos Humanos</option>
+<option>Secretariado</option>
+<option>Telemarketing</option>
+<option>Vendas</option>
+<option>Access</option>
+<option>Excel</option>
+<option>Power BI</option>
+<option>PowerPoint</option>
+<option>Windows</option>
+<option>Word</option>
+<option>Excel Avançado</option>
+<option>Excel Dashboard</option>
+<option>Excel Tabelas Dinâmicas</option>
+<option>Lógica de Programação</option>
+<option>Matemática Financeira</option>
+<option>Construct 3</option>
+<option>JavaScript Básico</option>
+<option>PHP Básico</option>
+<option>After Effects</option>
+<option>CorelDRAW</option>
+<option>Illustrator</option>
+<option>InDesign</option>
+<option>Lightroom Classic</option>
+<option>Photoshop</option>
+<option>Photoshop para Fotografia</option>
+<option>Premiere Pro</option>
+<option>HTML e CSS</option>
+<option>Como Montar seu Currículo</option>
+<option>Cuidador de Idosos</option>
+<option>Digitação</option>
+<option>Edição para Youtube</option>
+<option>Educação Financeira para Jovens</option>
+<option>Emprego 2.0</option>
+<option>Enriquecendo com Investimentos</option>
+<option>Google Workspace</option>
+<option>Inteligência Artificial com ChatGPT e Bard</option>
+<option>Inteligência Emocional</option>
+<option>Internet</option>
+<option>Liderança 4.0</option>
+<option>Liderança e Gestão de Pessoas</option>
+<option>Marketing Digital para Iniciantes</option>
+<option>Marketing Pessoal</option>
+<option>Operador de Caixa</option>
+<option>Outlook</option>
+<option>Relações Humanas Comunicação e Feedback</option>
+<option>Técnicas de Redação</option>
+<option>Informática</option>
+<option>Informática para Adultos</option>
+<option>AutoCAD Base</option>
+<option>AutoCAD 3D Civil</option>
+<option>AutoCAD Mecânica Base</option>
+<option>AutoCAD Projeto Civil</option>
+<option>SketchUp</option>
+            </select>
+          </div>
+          <div class="full"><textarea id="msg" placeholder="Mensagem"></textarea></div>
+          <div class="full"><button>QUERO MINHA BOLSA</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="parceiro">
+  <div class="container">
+    <h2>Seja parceiro</h2>
+    <p class="sub">
+      Leve os cursos para sua cidade e ganhe comissão por matrícula.
+    </p>
+    <div class="form">
+      <form onsubmit="partner(event)">
+        <div class="form-grid">
+          <div class="full"><input id="pnome" placeholder="Nome"></div>
+          <div><input id="pcidade" placeholder="Cidade"></div>
+          <div><input id="ptel" placeholder="Telefone"></div>
+          <div class="full"><button>QUERO SER PARCEIRO</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Perguntas frequentes</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Os cursos têm certificado?</h3>
+        <p>Sim. Todos possuem certificado.</p>
+      </div>
+      <div class="card">
+        <h3>Posso estudar online?</h3>
+        <p>Sim, temos cursos presenciais e EAD.</p>
+      </div>
+      <div class="card">
+        <h3>Como faço a matrícula?</h3>
+        <p>Preencha o formulário e nossa equipe entrará em contato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Instituto Evolutiva • Guajará-Mirim • Rondônia
+</footer>
+
+<script>
+function lead(e) {
+  e.preventDefault();
+  var n=document.getElementById("nome").value;
+  var t=document.getElementById("tel").value;
+  var c=document.getElementById("curso").value;
+  var m=document.getElementById("modalidade").value;
+  var msg=document.getElementById("msg").value;
+  var text="Olá quero fazer matrícula no Instituto Evolutiva.%0A%0ANome:"+n+"%0ATelefone:"+t+"%0ACurso:"+c+"%0AModalidade:"+m+"%0A"+msg;
+  window.open("https://wa.me/5569993603148?text="+text);
+}
+function partner(e) {
+  e.preventDefault();
+  var n=document.getElementById("pnome").value;
+  var c=document.getElementById("pcidade").value;
+  var t=document.getElementById("ptel").value;
+  var text="Olá tenho interesse em ser parceiro.%0A%0ANome:"+n+"%0ACidade:"+c+"%0ATelefone:"+t;
+  window.open("https://wa.me/5569993603148?text="+text);
+}
+</script>
+
+</body>
+</html>
